@@ -57,6 +57,42 @@ and does not accept contributions; this is an independent audit record, not a PR
 was asked to check. Strengthening `OnL2` to `∃ T, ‖T‖ ≤ 1 ∧ …` would cost one line and
 move it into the checked set; not doing so is a choice, not an error.
 
+## Case 2 — `eth`
+
+Same commit, same read-only rule. This one is 151,657 lines of proof behind a 182-line statement
+file, an index of 493 `alias` entries, and an appendix in the paper that prints the Lean statements
+and lists how they differ.
+
+| # | Paper claim | Machine-checked? | Verdict |
+|---|---|---|---|
+| 1 | Theorem 1 (Main Theorem): one machine counts the satisfying assignments of a k-CNF in `2^{O(min{k²n loglog n/√log n, km/√log m})}` | `MainResults.MainTheorem` | **PASS** — modulo input coding and Turing-machine model |
+| 2 | Theorem 2: for every δ > 0, **counts** #SAT of a 3-CNF in `O(2^{δn})` | six `threeSat` theorems, **decision form only** | **FAIL** — strictly weaker, and the author says so (`PaperIndex.lean:337`) |
+| 3 | Definition 6: ETH = `s_k > 0` for all k ≥ 3, "the same as `s₃ > 0`" | `ETH := 0 < s 3` | **PASS** — the paper itself proves the equivalence |
+| 4 | ETH is false | `ETHIsFalse` | **PASS**, with the boundary below |
+| 5 | "Two steps … are not part of the Lean proof" (Appendix E) | — | **UNDETERMINED** — declared formalization boundary |
+| 6 | "AI models, not a mechanical check, compared the Lean proof with the printed one" | — | **UNDETERMINED** — the route comparison is unmechanized |
+| 7 | No sorry / three axioms / comparator | not run this pass | **UNVERIFIED** |
+
+The project formalizes **stronger** statements in a **weaker** machine model: Turing-machine
+steps, not word-RAM time. Since `s₃^TM ≥ s₃^RAM`, proving `s₃^TM = 0` gives `s₃^RAM = 0`. The gap
+is the translation, and it is written down: encoding the formula, and simulating the machine on a
+word RAM, are *"not part of the Lean proof"*. Only Theorem 2 runs the other way, and it is
+genuinely weaker.
+
+## Two cases, two kinds of gap
+
+| Gap type | `isp-hilbert-spaces` | `eth` |
+|---|---|---|
+| Checked set ≠ claim set | one checked statement the paper never makes | one claim checked only in a weaker form (counting → decision) |
+| Formalization boundary | §7 names two external kernels the repo cannot run | two steps (coding, RAM simulation) outside Lean |
+| Declared by the author? | not for §7; yes for proof routes | yes, in Appendix E |
+| Index of the paper's statements | none; prose `DEVIATIONS.md` | 493 `alias` entries, machine-checked to exist |
+| Project pins | comparator and nanoda replaced | none, registry defaults |
+
+The second row is the one worth watching. A formalization always stops somewhere short of the
+paper; the auditable question is **whether the stopping point is written down**. `eth` writes it
+down — in the paper, next to the statements. `isp` does not, in the one place that matters.
+
 ## 30-second demo (no build, no Lean install)
 
 ```bash
