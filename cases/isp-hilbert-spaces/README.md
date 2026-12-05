@@ -32,7 +32,7 @@
 | 7 | §7：Lean 4.34.1 + Mathlib `d13f23b7`（`paper.tex:115`） | `lean-toolchain` / `lake-manifest.json` | **PASS** 逐字符一致 |
 | 8 | 完整 comparator（双内核 + `permitted_axioms` 硬门禁） | WSL2 重跑，项目自带 pin | **PASS**（附三条限定，见 `evidence.md`） |
 
-`PASS\*`：开发内部证了，但没进被检查的陈述。这不是错误——论文定理 1.1 本身就不含该条件
+`PASS\*`（**修饰符，非第四态**）：开发内部证了，但没进被检查的陈述。这不是错误——论文定理 1.1 本身就不含该条件
 （`paper.tex:32-34` 只有「存在有界算子」）——而是「陈述可以免费加强却选择不加强」。
 
 ## 三条硬结论

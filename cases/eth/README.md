@@ -34,7 +34,7 @@
 | 5 | 附录 E：*"Two steps from the Lean statements to the printed ones are not part of the Lean proof"* | 无（作者主动声明） | **UNDETERMINED**（形式化边界） |
 | 6 | 附录 E：*"AI models, not a mechanical check, compared the Lean proof with the printed one"* | 无 | **UNDETERMINED**（证明路线的对照未机械化） |
 | 7 | 附录 E：Step 5 阈值 *"taken to be Calabro's, not checked against the dissertation"* | 无 | **记录**（唯一自认未核的数学输入） |
-| 8 | 无 `sorry` / 三公理 / comparator 通过 / 版本 pin | 本轮未跑 | **UNVERIFIED**（见文末） |
+| 8 | 无 `sorry` / 三公理 / comparator 通过 / 版本 pin | 本轮未跑 | **—** *(UNVERIFIED，见文末)* |
 
 ## 三条硬结论
 

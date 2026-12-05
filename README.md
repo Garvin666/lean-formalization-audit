@@ -6,13 +6,22 @@ An audit protocol for Lean 4 formalizations of research mathematics: map every p
 claim to the Lean statement that is actually machine-checked, and record the gap
 between them.
 
-Three-state verdict, because "the build is green" is not "the paper was checked":
+Three-state verdict, plus two modifiers — because "the build is green" is not
+"the paper was checked":
 
 ```
 PASS           a paper claim is matched by a checked statement, and the check reproduces here
 FAIL           a paper claim is contradicted by the checked statement, or by a rerun
 UNDETERMINED   a paper claim cannot be reproduced with the artifact as shipped
+
+PASS*          a fact that holds inside the development, but no checked statement asserts it —
+               the comparator was never asked. A PASS with a caveat, never a clean PASS.
+UNVERIFIED     this pass did not attempt the check. No verdict is recorded, the row stays open.
+               (UNDETERMINED is different: we tried, and the artifact cannot do it.)
 ```
+
+Those two are **modifiers, not a fourth and fifth state**. `PASS*` qualifies a PASS;
+`UNVERIFIED` replaces a verdict with "not attempted", so the row is neither green nor red.
 
 `UNDETERMINED` is the point. Fail closed: if the artifact does not let a third party
 reproduce a claim, the claim is not verified — no matter how green the CI badge is.
@@ -53,8 +62,8 @@ and does not accept contributions; this is an independent audit record, not a PR
 | 7 | "uses Lean 4.34.1 and Mathlib at `d13f23b7`" (`paper.tex:115`) | `lean-toolchain`, `lake-manifest.json` | **PASS** — character-exact |
 | 8 | Full comparator re-check (two kernels + `permitted_axioms` gate) | rerun under WSL2, project pins | **PASS** — `Your solution is okay!` (with three caveats, see evidence) |
 
-`PASS\*` = the fact is true inside the development, but it is not a statement the kernel
-was asked to check. Strengthening `OnL2` to `∃ T, ‖T‖ ≤ 1 ∧ …` would cost one line and
+`PASS\*` (modifier) = the fact is true inside the development, but it is not a statement the
+kernel was asked to check. Strengthening `OnL2` to `∃ T, ‖T‖ ≤ 1 ∧ …` would cost one line and
 move it into the checked set; not doing so is a choice, not an error.
 
 ## Case 2 — `eth`
@@ -71,7 +80,7 @@ and lists how they differ.
 | 4 | ETH is false | `ETHIsFalse` | **PASS**, with the boundary below |
 | 5 | "Two steps … are not part of the Lean proof" (Appendix E) | — | **UNDETERMINED** — declared formalization boundary |
 | 6 | "AI models, not a mechanical check, compared the Lean proof with the printed one" | — | **UNDETERMINED** — the route comparison is unmechanized |
-| 7 | No sorry / three axioms / comparator | not run this pass | **UNVERIFIED** |
+| 7 | No sorry / three axioms / comparator | not run this pass | **—** *(UNVERIFIED)* |
 
 The project formalizes **stronger** statements in a **weaker** machine model: Turing-machine
 steps, not word-RAM time. Since `s₃^TM ≥ s₃^RAM`, proving `s₃^TM = 0` gives `s₃^RAM = 0`. The gap
@@ -136,6 +145,9 @@ Case documents are written in Chinese; the README and all commands are language-
 A claim goes in the `PASS` column only if this repository contains the command that
 reproduces it and the output that command produced. Everything else is `UNDETERMINED`,
 and saying so is the deliverable.
+
+A modifier is not a substitute for a verdict: `PASS*` still has to point at the line where
+the fact is proved, and `UNVERIFIED` is a debt, not a conclusion.
 
 ## License
 
