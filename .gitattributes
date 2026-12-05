@@ -1,0 +1,5 @@
+# Shell scripts and Lean sources must keep LF: a CRLF shebang breaks on Linux/WSL.
+* text=auto
+*.sh   text eol=lf
+*.lean text eol=lf
+*.md   text=auto
