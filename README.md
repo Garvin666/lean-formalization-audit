@@ -149,6 +149,16 @@ and saying so is the deliverable.
 A modifier is not a substitute for a verdict: `PASS*` still has to point at the line where
 the fact is proved, and `UNVERIFIED` is a debt, not a conclusion.
 
+## Where this comes from
+
+This repository is one slice of a larger research workspace:
+[`Garvin666/lean-statement-fidelity`](https://github.com/Garvin666/lean-statement-fidelity).
+That workspace holds the programme, the working notes, and `statement-gym` — an exercise in
+writing statements, whose reps 10–12 produced a proof of the symmetric exchange theorem
+(Brualdi) that Mathlib does not have, and a counterexample showing `[M.RankFinite]` does not
+suffice for a maximum-weight base. The audit cases here are the part of that work meant to be
+read from outside; the workspace is the part that produced it.
+
 ## License
 
 MIT. Audit text and scripts are original; quoted Lean and LaTeX belong to their authors
